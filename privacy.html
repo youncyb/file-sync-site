@@ -1,10 +1,43 @@
 <!doctype html>
-<html lang="zh-CN">
+<html
+  lang="zh-CN"
+  data-title-zh="隐私政策 — file_sync"
+  data-title-en="Privacy Policy — file_sync"
+>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>隐私政策 — file_sync</title>
-    <meta name="description" content="file_sync 隐私政策：说明应用如何访问、使用、存储与删除 Google Drive 数据。" />
+    <meta name="description" content="file_sync privacy policy: how the app accesses, uses, stores and deletes Google Drive data." />
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var stored = null;
+        try {
+          stored = localStorage.getItem("file_sync_lang");
+        } catch (e) {}
+        var forced = null;
+        try {
+          forced = new URLSearchParams(location.search).get("lang");
+        } catch (e) {}
+        var browser = (navigator.language || "").toLowerCase();
+        var lang =
+          forced === "zh" || forced === "en"
+            ? forced
+            : stored === "zh" || stored === "en"
+              ? stored
+              : browser.indexOf("en") === 0
+                ? "en"
+                : "zh";
+        root.setAttribute("data-lang", lang);
+        root.lang = lang === "en" ? "en" : "zh-CN";
+        if (forced === "zh" || forced === "en") {
+          try {
+            localStorage.setItem("file_sync_lang", forced);
+          } catch (e) {}
+        }
+      })();
+    </script>
     <link rel="stylesheet" href="./style.css" />
   </head>
   <body>
@@ -15,184 +48,188 @@
           <span>file_sync</span>
         </a>
         <nav class="nav-links">
-          <a href="./">首页</a>
-          <a href="mailto:youncyb@gmail.com">联系支持</a>
+          <a href="./">
+            <span class="lang-zh">首页</span>
+            <span class="lang-en">Home</span>
+          </a>
+          <a href="mailto:youncyb@gmail.com">
+            <span class="lang-zh">联系支持</span>
+            <span class="lang-en">Contact support</span>
+          </a>
+          <button class="lang-switch" id="langSwitch" type="button">EN</button>
         </nav>
       </div>
     </header>
 
     <main class="page">
-      <h1>隐私政策</h1>
-      <p class="updated">生效日期：2026 年 12 月 11 日</p>
+      <section class="lang-zh" aria-label="中文隐私政策">
+        <h1>隐私政策</h1>
+        <p class="updated">生效日期：2026 年 12 月 11 日</p>
 
-      <div class="callout">
-        file_sync 是运行在 Windows 本机的 Google Drive 双向同步工具。它不是 Google 产品，与 Google 没有隶属关系。本政策说明 file_sync 如何访问、使用、存储和删除 Google 用户数据。
-      </div>
+        <div class="callout">
+          file_sync 是运行在 Windows 本机的 Google Drive 双向同步工具。它不是 Google 产品，与 Google 没有隶属关系。本政策说明 file_sync 如何访问、使用、存储和删除 Google 用户数据。
+        </div>
 
-      <h2>1. 我们访问的 Google 数据</h2>
-      <p>当你通过 Google OAuth 授权 file_sync 时，应用会请求以下权限：</p>
-      <ul>
-        <li><code>https://www.googleapis.com/auth/drive</code>：查看、创建、修改和删除你 Google Drive 中的文件。</li>
-      </ul>
-      <p>
-        这是完整的 Drive 访问权限，用于定位或创建你配置的远端同步目录，并在该目录内读取文件内容、文件名称、目录结构、大小、修改时间和历史版本。程序逻辑只操作你在同步项中配置的远端目录，但 Google 的授权范围本身覆盖整个 Drive。
-      </p>
+        <h2>1. 我们访问的 Google 数据</h2>
+        <p>当你通过 Google OAuth 授权 file_sync 时，应用会请求以下权限：</p>
+        <ul>
+          <li><code>https://www.googleapis.com/auth/drive</code>：查看、创建、修改和删除你 Google Drive 中的文件。</li>
+        </ul>
+        <p>
+          这是完整的 Drive 访问权限，用于定位或创建你配置的远端同步目录，并在该目录内读取文件内容、文件名称、目录结构、大小、修改时间和历史版本。程序逻辑只操作你在同步项中配置的远端目录，但 Google 的授权范围本身覆盖整个 Drive。
+        </p>
 
-      <h2>2. 数据用途</h2>
-      <p>file_sync 仅将 Google 数据用于提供同步功能：</p>
-      <ul>
-        <li>将本地文件上传到你的 Google Drive；</li>
-        <li>将 Google Drive 文件下载到本地目录；</li>
-        <li>比较本地与远端状态，处理新建、修改、删除和冲突；</li>
-        <li>保留和清理文件历史版本。</li>
-      </ul>
-      <p>我们不会将 Google 用户数据用于广告、画像、出售或与本应用无关的目的。</p>
+        <h2>2. 数据用途</h2>
+        <p>file_sync 仅将 Google 数据用于提供同步功能：</p>
+        <ul>
+          <li>将本地文件上传到你的 Google Drive；</li>
+          <li>将 Google Drive 文件下载到本地目录；</li>
+          <li>比较本地与远端状态，处理新建、修改、删除和冲突；</li>
+          <li>保留和清理文件历史版本。</li>
+        </ul>
+        <p>我们不会将 Google 用户数据用于广告、画像、出售或与本应用无关的目的。</p>
 
-      <h2>3. 数据存储位置</h2>
-      <p>file_sync 在本机保存必要的运行数据，默认位于：</p>
-      <ul>
-        <li><code>%APPDATA%\drivesync</code>：配置文件、OAuth 客户端凭据、账户令牌、同步状态、日志和本地版本副本；</li>
-        <li>你为每个同步项选择的本地目录：与 Google Drive 同步的文件副本。</li>
-      </ul>
-      <p>
-        账户令牌仅保存在本机用户目录中，不会上传到开发者服务器。开发者不运营用于存储或中转 Google 用户数据的后端服务。
-      </p>
+        <h2>3. 数据存储位置</h2>
+        <p>file_sync 在本机保存必要的运行数据，默认位于：</p>
+        <ul>
+          <li><code>%APPDATA%\drivesync</code>：配置文件、OAuth 客户端凭据、账户令牌、同步状态、日志和本地版本副本；</li>
+          <li>你为每个同步项选择的本地目录：与 Google Drive 同步的文件副本。</li>
+        </ul>
+        <p>账户令牌仅保存在本机用户目录中，不会上传到开发者服务器。开发者不运营用于存储或中转 Google 用户数据的后端服务。</p>
 
-      <h2>4. 数据共享</h2>
-      <ul>
-        <li>file_sync 不会出售、出租或向第三方共享 Google 用户数据。</li>
-        <li>应用不包含广告、行为分析或第三方统计组件。</li>
-        <li>同步数据仅通过 HTTPS 发送到 Google Drive API 与 Google OAuth 服务。</li>
-        <li>如果你在应用中配置了代理，网络请求会经过你指定的代理服务器。</li>
-      </ul>
+        <h2>4. 数据共享</h2>
+        <ul>
+          <li>file_sync 不会出售、出租或向第三方共享 Google 用户数据。</li>
+          <li>应用不包含广告、行为分析或第三方统计组件。</li>
+          <li>同步数据仅通过 HTTPS 发送到 Google Drive API 与 Google OAuth 服务。</li>
+          <li>如果你在应用中配置了代理，网络请求会经过你指定的代理服务器。</li>
+        </ul>
 
-      <h2>5. 数据保留与删除</h2>
-      <ul>
-        <li>退出账户会删除本机保存的该账户令牌。</li>
-        <li>你可以在 Google 账户的“安全性 → 第三方应用和服务的访问权限”中撤销 file_sync 的授权。</li>
-        <li>卸载应用并删除 <code>%APPDATA%\drivesync</code> 目录，可以清除本机配置、令牌、状态和日志。</li>
-        <li>删除同步项时，默认只删除配置与状态，保留本地和远端文件；只有你明确勾选“同时删除已同步的文件”时，应用才会删除对应的本地文件并把远端文件移入 Google Drive 回收站。</li>
-        <li>Google Drive 中的文件由你自行管理；撤销授权或卸载应用不会自动删除远端文件。</li>
-      </ul>
+        <h2>5. 数据保留与删除</h2>
+        <ul>
+          <li>退出账户会删除本机保存的该账户令牌。</li>
+          <li>你可以在 Google 账户的“安全性 → 第三方应用和服务的访问权限”中撤销 file_sync 的授权。</li>
+          <li>卸载应用并删除 <code>%APPDATA%\drivesync</code> 目录，可以清除本机配置、令牌、状态和日志。</li>
+          <li>删除同步项时，默认只删除配置与状态，保留本地和远端文件；只有你明确勾选“同时删除已同步的文件”时，应用才会删除对应的本地文件并把远端文件移入 Google Drive 回收站。</li>
+          <li>Google Drive 中的文件由你自行管理；撤销授权或卸载应用不会自动删除远端文件。</li>
+        </ul>
 
-      <h2>6. 安全</h2>
-      <p>
-        应用将令牌与配置文件保存在当前 Windows 用户的应用数据目录中，并依赖 Windows 用户账户权限限制其他用户访问。请保护你的 Windows 登录账户与本地文件，不要在不受信任的电脑上保存 Google 授权令牌。
-      </p>
+        <h2>6. 安全</h2>
+        <p>
+          应用将令牌与配置文件保存在当前 Windows 用户的应用数据目录中，并依赖 Windows 用户账户权限限制其他用户访问。请保护你的 Windows 登录账户与本地文件，不要在不受信任的电脑上保存 Google 授权令牌。
+        </p>
 
-      <h2>7. 儿童</h2>
-      <p>file_sync 不面向 13 岁以下儿童，也不会主动收集儿童的个人信息。</p>
+        <h2>7. 儿童</h2>
+        <p>file_sync 不面向 13 岁以下儿童，也不会主动收集儿童的个人信息。</p>
 
-      <h2>8. 政策更新</h2>
-      <p>如果本政策发生实质性变化，我们会在本页面更新生效日期与内容。继续使用应用即表示你接受更新后的政策。</p>
+        <h2>8. 政策更新</h2>
+        <p>如果本政策发生实质性变化，我们会在本页面更新生效日期与内容。继续使用应用即表示你接受更新后的政策。</p>
 
-      <h2>9. Google API 服务用户数据政策</h2>
-      <p>
-        file_sync 对从 Google API 获得的信息的使用与传输，遵循
-        <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener">Google API Services User Data Policy</a>，包括 Limited Use 要求。
-      </p>
-      <p class="callout">
-        file_sync's use and transfer to any other app of information received from Google APIs will adhere to the
-        <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener">Google API Services User Data Policy</a>,
-        including the Limited Use requirements.
-      </p>
+        <h2>9. Google API 服务用户数据政策</h2>
+        <p>
+          file_sync 对从 Google API 获得的信息的使用与传输，遵循
+          <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener">Google API Services User Data Policy</a>，包括 Limited Use 要求。
+        </p>
+        <p class="callout">
+          file_sync's use and transfer to any other app of information received from Google APIs will adhere to the
+          <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener">Google API Services User Data Policy</a>,
+          including the Limited Use requirements.
+        </p>
 
-      <h2>10. 联系方式</h2>
-      <p>
-        如对本政策或数据处理有疑问，请联系：
-        <a href="mailto:youncyb@gmail.com">youncyb@gmail.com</a>。
-      </p>
+        <h2>10. 联系方式</h2>
+        <p>如对本政策或数据处理有疑问，请联系：<a href="mailto:youncyb@gmail.com">youncyb@gmail.com</a>。</p>
+      </section>
 
-      <hr class="lang-divider" />
+      <section class="lang-en" aria-label="English privacy policy">
+        <h1>Privacy Policy</h1>
+        <p class="updated">Effective date: December 11, 2026</p>
 
-      <h1>Privacy Policy</h1>
-      <p class="updated">Effective date: December 11, 2026</p>
+        <div class="callout">
+          file_sync is a Windows desktop application that synchronizes files between a local folder and Google Drive. It is not a
+          Google product and is not affiliated with Google. This policy explains how file_sync accesses, uses, stores, and deletes
+          Google user data.
+        </div>
 
-      <div class="callout">
-        file_sync is a Windows desktop application that synchronizes files between a local folder and Google Drive. It is not a
-        Google product and is not affiliated with Google. This policy explains how file_sync accesses, uses, stores, and deletes
-        Google user data.
-      </div>
+        <h2>1. Google data we access</h2>
+        <p>When you authorize file_sync through Google OAuth, the application requests:</p>
+        <ul>
+          <li><code>https://www.googleapis.com/auth/drive</code> — view, create, modify, and delete files in your Google Drive.</li>
+        </ul>
+        <p>
+          This is broad Drive access. It is used to locate or create the remote folder configured for a sync item and to read file
+          contents, names, folder structure, size, modification time, and revisions within that folder. The application logic
+          operates only on the remote folder configured in each sync item, but the OAuth grant itself covers the entire Drive.
+        </p>
 
-      <h2>1. Google data we access</h2>
-      <p>When you authorize file_sync through Google OAuth, the application requests:</p>
-      <ul>
-        <li><code>https://www.googleapis.com/auth/drive</code> — view, create, modify, and delete files in your Google Drive.</li>
-      </ul>
-      <p>
-        This is broad Drive access. It is used to locate or create the remote folder configured for a sync item and to read file
-        contents, names, folder structure, size, modification time, and revisions within that folder. The application logic
-        operates only on the remote folder configured in each sync item, but the OAuth grant itself covers the entire Drive.
-      </p>
+        <h2>2. How we use data</h2>
+        <p>file_sync uses Google data only to provide synchronization:</p>
+        <ul>
+          <li>Upload local files to your Google Drive;</li>
+          <li>Download Google Drive files to the local folder;</li>
+          <li>Compare local and remote state and handle creation, modification, deletion, and conflicts;</li>
+          <li>Retain and clean up file revisions.</li>
+        </ul>
+        <p>We do not use Google user data for advertising, profiling, sale, or purposes unrelated to this application.</p>
 
-      <h2>2. How we use data</h2>
-      <p>file_sync uses Google data only to provide synchronization:</p>
-      <ul>
-        <li>Upload local files to your Google Drive;</li>
-        <li>Download Google Drive files to the local folder;</li>
-        <li>Compare local and remote state and handle creation, modification, deletion, and conflicts;</li>
-        <li>Retain and clean up file revisions.</li>
-      </ul>
-      <p>We do not use Google user data for advertising, profiling, sale, or purposes unrelated to this application.</p>
+        <h2>3. Where data is stored</h2>
+        <p>file_sync stores operational data locally, by default under:</p>
+        <ul>
+          <li><code>%APPDATA%\drivesync</code> — configuration, OAuth client credentials, account tokens, sync state, logs, and local version copies;</li>
+          <li>The local folders you select for each sync item — copies of files synchronized with Google Drive.</li>
+        </ul>
+        <p>
+          Account tokens are stored only in the local user profile and are not uploaded to a developer server. The developer does
+          not operate a backend service that stores or relays Google user data.
+        </p>
 
-      <h2>3. Where data is stored</h2>
-      <p>file_sync stores operational data locally, by default under:</p>
-      <ul>
-        <li><code>%APPDATA%\drivesync</code> — configuration, OAuth client credentials, account tokens, sync state, logs, and local version copies;</li>
-        <li>The local folders you select for each sync item — copies of files synchronized with Google Drive.</li>
-      </ul>
-      <p>
-        Account tokens are stored only in the local user profile and are not uploaded to a developer server. The developer does
-        not operate a backend service that stores or relays Google user data.
-      </p>
+        <h2>4. Sharing</h2>
+        <ul>
+          <li>file_sync does not sell, rent, or share Google user data with third parties.</li>
+          <li>The application contains no advertising, behavioral analytics, or third-party tracking components.</li>
+          <li>Sync data is sent only to the Google Drive API and Google OAuth services over HTTPS.</li>
+          <li>If you configure a proxy in the application, network requests pass through the proxy you specify.</li>
+        </ul>
 
-      <h2>4. Sharing</h2>
-      <ul>
-        <li>file_sync does not sell, rent, or share Google user data with third parties.</li>
-        <li>The application contains no advertising, behavioral analytics, or third-party tracking components.</li>
-        <li>Sync data is sent only to the Google Drive API and Google OAuth services over HTTPS.</li>
-        <li>If you configure a proxy in the application, network requests pass through the proxy you specify.</li>
-      </ul>
+        <h2>5. Retention and deletion</h2>
+        <ul>
+          <li>Logging out of an account deletes that account's locally stored token.</li>
+          <li>You can revoke file_sync's access in your Google Account under “Security → Third-party apps &amp; services”.</li>
+          <li>Uninstalling the application and deleting <code>%APPDATA%\drivesync</code> removes local configuration, tokens, state, and logs.</li>
+          <li>Deleting a sync item keeps local and remote files by default. The application deletes corresponding local files and trashes remote files only when you explicitly select the “also delete synced files” option.</li>
+          <li>Files in Google Drive remain under your control. Revoking access or uninstalling the application does not automatically delete remote files.</li>
+        </ul>
 
-      <h2>5. Retention and deletion</h2>
-      <ul>
-        <li>Logging out of an account deletes that account's locally stored token.</li>
-        <li>You can revoke file_sync's access in your Google Account under “Security → Third-party apps & services”.</li>
-        <li>Uninstalling the application and deleting <code>%APPDATA%\drivesync</code> removes local configuration, tokens, state, and logs.</li>
-        <li>Deleting a sync item keeps local and remote files by default. The application deletes corresponding local files and trashes remote files only when you explicitly select the “also delete synced files” option.</li>
-        <li>Files in Google Drive remain under your control. Revoking access or uninstalling the application does not automatically delete remote files.</li>
-      </ul>
+        <h2>6. Security</h2>
+        <p>
+          Tokens and configuration are stored in the current Windows user's application data directory and rely on Windows user
+          account permissions to restrict access by other users. Protect your Windows account and local files, and do not store
+          Google authorization tokens on untrusted computers.
+        </p>
 
-      <h2>6. Security</h2>
-      <p>
-        Tokens and configuration are stored in the current Windows user's application data directory and rely on Windows user
-        account permissions to restrict access by other users. Protect your Windows account and local files, and do not store
-        Google authorization tokens on untrusted computers.
-      </p>
+        <h2>7. Children</h2>
+        <p>file_sync is not directed to children under 13 and does not knowingly collect personal information from children.</p>
 
-      <h2>7. Children</h2>
-      <p>file_sync is not directed to children under 13 and does not knowingly collect personal information from children.</p>
+        <h2>8. Changes</h2>
+        <p>
+          If this policy changes materially, we will update the effective date and content on this page. Continued use of the
+          application constitutes acceptance of the updated policy.
+        </p>
 
-      <h2>8. Changes</h2>
-      <p>
-        If this policy changes materially, we will update the effective date and content on this page. Continued use of the
-        application constitutes acceptance of the updated policy.
-      </p>
+        <h2>9. Google API Services User Data Policy</h2>
+        <p>
+          file_sync's use and transfer to any other app of information received from Google APIs will adhere to the
+          <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener">Google API Services User Data Policy</a>,
+          including the Limited Use requirements.
+        </p>
 
-      <h2>9. Google API Services User Data Policy</h2>
-      <p>
-        file_sync's use and transfer to any other app of information received from Google APIs will adhere to the
-        <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener">Google API Services User Data Policy</a>,
-        including the Limited Use requirements.
-      </p>
+        <h2>10. Contact</h2>
+        <p>For questions about this policy or data handling, contact <a href="mailto:youncyb@gmail.com">youncyb@gmail.com</a>.</p>
+      </section>
 
-      <h2>10. Contact</h2>
-      <p>
-        For questions about this policy or data handling, contact
-        <a href="mailto:youncyb@gmail.com">youncyb@gmail.com</a>.
-      </p>
-
-      <a class="back" href="./">← 返回首页 / Back to home</a>
+      <a class="back" href="./">
+        <span class="lang-zh">← 返回首页</span>
+        <span class="lang-en">← Back to home</span>
+      </a>
     </main>
 
     <footer class="site">
@@ -201,5 +238,31 @@
         <a href="mailto:youncyb@gmail.com">youncyb@gmail.com</a>
       </div>
     </footer>
+
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var button = document.getElementById("langSwitch");
+        var titles = {
+          zh: root.getAttribute("data-title-zh") || document.title,
+          en: root.getAttribute("data-title-en") || document.title,
+        };
+        function apply(lang) {
+          root.setAttribute("data-lang", lang);
+          root.lang = lang === "en" ? "en" : "zh-CN";
+          button.textContent = lang === "en" ? "中文" : "EN";
+          button.setAttribute("aria-label", lang === "en" ? "切换到中文" : "Switch to English");
+          document.title = titles[lang];
+        }
+        apply(root.getAttribute("data-lang") || "zh");
+        button.addEventListener("click", function () {
+          var next = root.getAttribute("data-lang") === "en" ? "zh" : "en";
+          try {
+            localStorage.setItem("file_sync_lang", next);
+          } catch (e) {}
+          apply(next);
+        });
+      })();
+    </script>
   </body>
 </html>

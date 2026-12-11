@@ -380,6 +380,33 @@ footer.site a {
   font-size: 13px;
 }
 
+.lang-switch {
+  appearance: none;
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.lang-switch:hover {
+  color: var(--text);
+  border-color: #34363c;
+}
+
+html[data-lang="zh"] .lang-en,
+html[data-lang="en"] .lang-zh,
+html:not([data-lang]) .lang-en {
+  display: none !important;
+}
+
 @media (max-width: 820px) {
   .grid {
     grid-template-columns: 1fr;
